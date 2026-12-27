@@ -33,7 +33,9 @@ async function open(store?: string, scheme = 'light', width = 390, height = 844)
   const page = await context.newPage();
   page.on('pageerror', (e) => check('no page error', false, e));
   page.on('console', (m) => {
-    if (m.type() === 'error' && !m.location().url?.endsWith('not-stored.txt')) check('no console error', false, m.text());
+    // Web filters (e.g. NordVPN Threat Protection) may inject its own scripts from outside the app's folder.
+    const from = m.location().url ?? url;
+    if (m.type() === 'error' && from.startsWith(url) && !from.endsWith('not-stored.txt')) check('no console error', false, `${m.text()} ${m.location().url}`);
   });
   await page.setViewport({ width, height, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
   await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }]);
