@@ -1,0 +1,73 @@
+---
+import Text from '../components/Text.astro';
+import App from '../layouts/App.astro';
+
+const ranges = [
+  { value: 7, key: 'range7' },
+  { value: 30, key: 'range30' },
+  { value: 90, key: 'range90' },
+  { value: 365, key: 'range365' },
+] as const;
+---
+
+<App page="stats">
+  <h1 class="page-title"><Text k="statsTitle" /></h1>
+
+  <fieldset class="segments glass">
+    <legend class="sr-only"><Text k="range" /></legend>
+    {
+      ranges.map(({ value, key }) => (
+        <label>
+          <input class="sr-only" type="radio" name="range" value={value} checked={value === 7} autocomplete="off" />
+          <Text k={key} />
+        </label>
+      ))
+    }
+  </fieldset>
+
+  <p id="empty" class="glass p-6 text-xl" hidden><Text k="noData" /></p>
+
+  <div id="content" class="flex flex-col gap-4" hidden>
+    <section class="glass p-5">
+      <h2 id="chart-title" class="text-ink-soft"></h2>
+      <p aria-live="polite">
+        <strong id="read-value" class="block text-3xl font-bold"></strong>
+        <span id="read-day" class="text-ink-soft"></span>
+      </p>
+      <div class="chart">
+        <span id="axis-max" class="axis" style="--v: 1"></span>
+        <span id="axis-mid" class="axis" style="--v: 0.5"></span>
+        <span class="axis" style="--v: 0">0</span>
+        <div id="bars" class="bars" role="group"></div>
+        <i id="usual-line" class="usual-line" hidden></i>
+      </div>
+      <ul class="flex flex-wrap gap-x-5 gap-y-1 text-base">
+        <li class="key"><i class="swatch"></i><Text k="keyEggs" /></li>
+        <li id="key-low" class="key" hidden><i class="swatch is-low"></i><Text k="keyLow" /></li>
+        <li id="key-usual" class="key" hidden><i class="dash"></i><span id="key-usual-text"></span></li>
+      </ul>
+    </section>
+
+    <dl class="grid grid-cols-2 gap-4">
+      <div class="glass tile"><dt><Text k="average" /></dt><dd id="average"></dd></div>
+      <div class="glass tile"><dt><Text k="total" /></dt><dd id="total"></dd></div>
+      <div class="glass tile"><dt><Text k="layRate" /></dt><dd id="lay-rate"></dd></div>
+      <div class="glass tile">
+        <dt><Text k="best" /></dt>
+        <dd><span id="best"></span> <small id="best-day"></small></dd>
+      </div>
+    </dl>
+
+    <details class="glass px-5 py-2">
+      <summary><Text k="records" /></summary>
+      <table class="records">
+        <thead><tr><th scope="col"><Text k="day" /></th><th scope="col"><Text k="keyEggs" /></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </details>
+  </div>
+</App>
+
+<script>
+  import '../scripts/stats';
+</script>

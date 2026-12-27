@@ -1,0 +1,76 @@
+---
+import CheckIcon from 'heroicons/24/outline/check-circle.svg';
+import LeftIcon from 'heroicons/24/outline/chevron-left.svg';
+import RightIcon from 'heroicons/24/outline/chevron-right.svg';
+import CalendarIcon from 'heroicons/24/outline/calendar-days.svg';
+import WarningIcon from 'heroicons/24/outline/exclamation-triangle.svg';
+import MinusIcon from 'heroicons/24/outline/minus.svg';
+import PlusIcon from 'heroicons/24/outline/plus.svg';
+import Text from '../components/Text.astro';
+import App from '../layouts/App.astro';
+import { t } from '../scripts/i18n';
+
+const tips = ['tip1', 'tip2', 'tip3', 'tip4', 'tip5', 'tip6', 'tipVet'] as const;
+---
+
+<App page="today">
+  <div class="flex items-center justify-between gap-2">
+    <button id="prev-day" class="round-button glass" type="button" data-t-label="prevDay" aria-label={t('sk', 'prevDay')}>
+      <LeftIcon class="size-7" />
+    </button>
+    <p class="text-center leading-tight" aria-live="polite">
+      <strong id="day-name" class="block text-2xl font-bold first-letter:uppercase">&nbsp;</strong>
+      <span id="day-date" class="text-ink-soft">&nbsp;</span>
+    </p>
+    <button id="next-day" class="round-button glass" type="button" data-t-label="nextDay" aria-label={t('sk', 'nextDay')}>
+      <RightIcon class="size-7" />
+    </button>
+  </div>
+
+  <section id="alert" class="glass alert" role="status" hidden>
+    <h2 class="flex items-center gap-3 text-2xl font-bold">
+      <WarningIcon class="size-9 shrink-0" /><Text k="alertTitle" />
+    </h2>
+    <p id="alert-text" class="mt-2"></p>
+    <details class="mt-2">
+      <summary><Text k="alertHelp" /></summary>
+      <ul class="grid list-disc gap-2 ps-6 pt-2">
+        {tips.map((key) => <li><Text k={key} /></li>)}
+      </ul>
+    </details>
+  </section>
+
+  <button id="missing" class="glass notice" type="button" hidden>
+    <CalendarIcon class="size-8 shrink-0" /><Text k="missingYesterday" />
+  </button>
+
+  <section class="glass p-5 text-center">
+    <h1 class="text-xl font-semibold"><Text k="question" /></h1>
+    <div id="count-box" class="count-box">
+      <button id="minus" class="step-button" type="button" data-t-label="removeEgg" aria-label={t('sk', 'removeEgg')}>
+        <MinusIcon class="size-9" />
+      </button>
+      <output class="leading-none" aria-live="polite" aria-atomic="true">
+        <span id="count" class="count">0</span>
+        <span id="count-noun" class="mt-1 block text-xl"></span>
+      </output>
+      <button id="plus" class="step-button is-plus" type="button" data-t-label="addEgg" aria-label={t('sk', 'addEgg')}>
+        <PlusIcon class="size-11" />
+      </button>
+    </div>
+    <div id="carton" class="carton" aria-hidden="true"></div>
+    <div class="mt-4 flex flex-wrap items-center justify-around gap-x-2">
+      <span class="saved"><CheckIcon class="size-7" /><span id="saved"></span></span>
+      <button id="zero" class="quiet-button" type="button"></button>
+    </div>
+  </section>
+
+  <section id="status" class="glass p-5" hidden>
+    <h2 id="status-title" class="text-xl font-bold"></h2>
+    <p id="status-text" class="mt-1 text-ink-soft"></p>
+  </section>
+</App>
+
+<script>
+  import '../scripts/today';
+</script>

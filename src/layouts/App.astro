@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '../styles/global.css';
+import ChartIcon from 'heroicons/24/outline/chart-bar.svg';
+import CogIcon from 'heroicons/24/outline/cog-6-tooth.svg';
+import HomeIcon from 'heroicons/24/outline/home.svg';
+import { t, type Key } from '../scripts/i18n';
+import { splashScreens } from '../splash';
+
+interface Props {
+  page: 'today' | 'stats' | 'settings';
+}
+
+const { page } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const tabs = [
+  { id: 'today', href: base, key: 'navToday', Icon: HomeIcon },
+  { id: 'stats', href: `${base}stats/`, key: 'navStats', Icon: ChartIcon },
+  { id: 'settings', href: `${base}settings/`, key: 'navSettings', Icon: CogIcon },
+] satisfies { id: Props['page']; href: string; key: Key; Icon: unknown }[];
+const current = tabs.find((tab) => tab.id === page)!;
+---
+
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{t('sk', current.key)} · {t('sk', 'appName')}</title>
+    <meta name="description" content="Denný počet vajec, štatistiky a upozornenie na pokles znášky." />
+    <meta name="theme-color" content="#ffd9a8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#3a2a14" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href={`${base}favicon.ico`} sizes="32x32" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}icons/apple-touch-icon.png`} />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content={t('sk', 'appName')} />
+    {splashScreens.map(({ file, media }) => <link rel="apple-touch-startup-image" href={`${base}${file}`} media={media} />)}
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+  </head>
+  <body>
+    <main class="mx-auto flex w-full max-w-xl flex-col gap-4 px-4">
+      <slot />
+    </main>
+    <nav class="tabs glass" data-t-label="navLabel" aria-label={t('sk', 'navLabel')}>
+      {
+        tabs.map(({ id, href, key, Icon }) => (
+          <a href={href} aria-current={id === page ? 'page' : undefined}>
+            <Icon class="size-8" />
+            <span data-t={key}>{t('sk', key)}</span>
+          </a>
+        ))
+      }
+    </nav>
+    <script>
+      if (import.meta.env.PROD) void navigator.serviceWorker?.register(`${import.meta.env.BASE_URL}sw.js`);
+    </script>
+  </body>
+</html>

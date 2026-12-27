@@ -1,0 +1,30 @@
+{
+  "name": "egg-counter",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "assets": "bun scripts/generate-assets.ts",
+    "check": "astro check",
+    "test": "bun test",
+    "test:browser": "bun scripts/browser-test.ts",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "heroicons": "^2.2.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/bun": "^1.5.0",
+    "puppeteer-core": "^26.3.0",
+    "sharp": "^0.35.6",
+    "typescript": "6",
+    "workbox-build": "^7.4.1"
+  }
+}

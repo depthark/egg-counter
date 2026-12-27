@@ -1,0 +1,89 @@
+---
+import DownloadIcon from 'heroicons/24/outline/arrow-down-tray.svg';
+import UploadIcon from 'heroicons/24/outline/arrow-up-tray.svg';
+import PhoneIcon from 'heroicons/24/outline/device-phone-mobile.svg';
+import MinusIcon from 'heroicons/24/outline/minus.svg';
+import PlusIcon from 'heroicons/24/outline/plus.svg';
+import Text from '../components/Text.astro';
+import App from '../layouts/App.astro';
+import { t } from '../scripts/i18n';
+import { TOLERANCES } from '../scripts/store';
+---
+
+<App page="settings">
+  <h1 class="page-title"><Text k="settingsTitle" /></h1>
+
+  <section class="glass p-5">
+    <h2 class="text-xl font-bold"><Text k="hens" /></h2>
+    <div class="count-box">
+      <button id="hen-minus" class="step-button" type="button" data-t-label="removeHen" aria-label={t('sk', 'removeHen')}>
+        <MinusIcon class="size-9" />
+      </button>
+      <output id="hen-count" class="text-6xl font-bold" aria-live="polite">15</output>
+      <button id="hen-plus" class="step-button" type="button" data-t-label="addHen" aria-label={t('sk', 'addHen')}>
+        <PlusIcon class="size-9" />
+      </button>
+    </div>
+  </section>
+
+  <section id="install" class="glass install p-5">
+    <h2 class="text-xl font-bold"><Text k="install" /></h2>
+    <p class="mt-1"><Text k="installText" /></p>
+    <button id="install-button" class="wide-button is-primary mt-4" type="button" hidden>
+      <PhoneIcon class="size-7" /><Text k="installButton" />
+    </button>
+    <ul id="install-steps" class="mt-3 grid gap-2">
+      <li><Text k="installIos" /></li>
+      <li><Text k="installAndroid" /></li>
+    </ul>
+  </section>
+
+  <fieldset class="glass p-5">
+    <legend class="float-start w-full text-xl font-bold"><Text k="tolerance" /></legend>
+    <p class="clear-both text-ink-soft"><Text k="toleranceHelp" /></p>
+    <div class="mt-2 grid">
+      {
+        TOLERANCES.map((n) => (
+          <label class="choice">
+            <input type="radio" name="tolerance" value={n} checked={n === 10} autocomplete="off" />
+            {n === 0 ? <Text k="tolerance0" /> : <Text k="toleranceN" n={n} />}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <section class="glass p-5">
+    <h2 class="text-xl font-bold"><Text k="backup" /></h2>
+    <p class="mt-1 text-ink-soft"><Text k="backupText" /></p>
+    <div class="mt-4 grid gap-3">
+      <button id="download" class="wide-button" type="button"><DownloadIcon class="size-7" /><Text k="download" /></button>
+      <button id="restore" class="wide-button" type="button"><UploadIcon class="size-7" /><Text k="restore" /></button>
+      <input id="restore-file" type="file" accept=".json,application/json" hidden />
+    </div>
+    <p id="restore-result" class="mt-3 font-semibold empty:hidden" role="status"></p>
+  </section>
+
+  <fieldset class="glass p-5">
+    <legend class="float-start w-full text-xl font-bold"><Text k="language" /></legend>
+    <div class="clear-both grid">
+      <label class="choice"><input type="radio" name="lang" value="sk" checked autocomplete="off" /><span lang="sk">Slovenčina</span></label>
+      <label class="choice"><input type="radio" name="lang" value="en" autocomplete="off" /><span lang="en">English</span></label>
+    </div>
+  </fieldset>
+
+  <dialog id="restore-dialog" aria-labelledby="restore-title">
+    <form method="dialog">
+      <h2 id="restore-title" class="text-2xl font-bold"><Text k="restoreConfirm" /></h2>
+      <p id="restore-text" class="my-4"></p>
+      <div class="grid gap-3">
+        <button class="wide-button" value="no" autofocus><Text k="cancel" /></button>
+        <button class="wide-button is-primary" value="yes"><Text k="restoreYes" /></button>
+      </div>
+    </form>
+  </dialog>
+</App>
+
+<script>
+  import '../scripts/settings';
+</script>

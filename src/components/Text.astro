@@ -1,0 +1,10 @@
+---
+import { t, type Key } from '../scripts/i18n';
+interface Props {
+  k: Key;
+  n?: number;
+}
+const { k, n } = Astro.props;
+---
+
+<span data-t={k} data-n={n}>{t('sk', k, { n: n ?? '' })}</span>
