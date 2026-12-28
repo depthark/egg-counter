@@ -6,13 +6,13 @@ A large, friendly phone app for counting the eggs a small flock lays each day. S
 
 - One big button per egg, with a carton that fills up
 - Charts for 7 days, 30 days, 3 months and a year
-- A warning when three entries in a row are below usual
+- A warning when a configurable number of entries in a row are below usual
 - Installable (PWA) with icons and iOS splash screens
 - Data stays on the device; backup and restore are in Settings
 
 ## How the warning works
 
-*Usual* is the median eggs per hen over up to 14 recorded days before the last three. The warning appears when all three are more than 10 % below it (adjustable). Skipped days are not counted as zero, and today counts only after 18:00.
+*Usual* is the median eggs per hen over up to 14 recorded days before the most recent ones. The warning appears when the last N recorded entries (N = 2–5, set in Settings) are all more than a threshold below usual (default 10 %, adjustable). Skipped days are not counted as zero, and today counts only after 18:00.
 
 ## Development
 

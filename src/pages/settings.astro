@@ -7,7 +7,7 @@ import PlusIcon from 'heroicons/24/outline/plus.svg';
 import Text from '../components/Text.astro';
 import App from '../layouts/App.astro';
 import { t } from '../scripts/i18n';
-import { TOLERANCES } from '../scripts/store';
+import { ALERT_DAY_OPTIONS, TOLERANCES } from '../scripts/store';
 ---
 
 <App page="settings">
@@ -47,6 +47,20 @@ import { TOLERANCES } from '../scripts/store';
           <label class="choice">
             <input type="radio" name="tolerance" value={n} checked={n === 10} autocomplete="off" />
             {n === 0 ? <Text k="tolerance0" /> : <Text k="toleranceN" n={n} />}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <fieldset class="glass p-5">
+    <legend class="float-start w-full text-xl font-bold"><Text k="alertDays" /></legend>
+    <div class="clear-both mt-2 grid">
+      {
+        ALERT_DAY_OPTIONS.map((n) => (
+          <label class="choice">
+            <input type="radio" name="alertDays" value={n} checked={n === 3} autocomplete="off" />
+            {n <= 4 ? <Text k="alertDaysFew" n={n} /> : <Text k="alertDaysMany" n={n} />}
           </label>
         ))
       }

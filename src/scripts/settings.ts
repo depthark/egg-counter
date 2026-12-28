@@ -20,7 +20,7 @@ function render(): void {
   $('hen-count').textContent = String(data.hens);
   $<HTMLButtonElement>('hen-minus').disabled = data.hens <= 1;
   $<HTMLButtonElement>('hen-plus').disabled = data.hens >= MAX_HENS;
-  const checked = [`[name=tolerance][value="${data.tolerance}"]`, `[name=lang][value="${data.lang}"]`];
+  const checked = [`[name=tolerance][value="${data.tolerance}"]`, `[name=alertDays][value="${data.alertDays}"]`, `[name=lang][value="${data.lang}"]`];
   for (const input of document.querySelectorAll<HTMLInputElement>(checked.join())) input.checked = true;
 }
 
@@ -36,6 +36,11 @@ $('hen-plus').addEventListener('click', () => setHens(data.hens + 1));
 for (const input of document.querySelectorAll<HTMLInputElement>('[name=tolerance]'))
   input.addEventListener('change', () => {
     data.tolerance = Number(input.value);
+    commit();
+  });
+for (const input of document.querySelectorAll<HTMLInputElement>('[name=alertDays]'))
+  input.addEventListener('change', () => {
+    data.alertDays = Number(input.value);
     commit();
   });
 for (const input of document.querySelectorAll<HTMLInputElement>('[name=lang]'))

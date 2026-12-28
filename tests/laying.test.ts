@@ -27,6 +27,12 @@ describe('three-day decline', () => {
   test('stays quiet after two low days', () => {
     expect(assessLaying(withEggs([...usual, 12, 8, 7]), morning).status).toBe('ok');
   });
+  test('the number of low days is configurable', () => {
+    const data = withEggs([...usual, 12, 8, 7]);
+    data.alertDays = 2;
+    expect(assessLaying(data, morning).status).toBe('alert');
+    expect(assessLaying(data, morning).lowDays).toEqual(['2026-06-18', '2026-06-19']);
+  });
   test('one normal day in between resets it', () => {
     expect(assessLaying(withEggs([...usual, 8, 12, 7]), morning).status).toBe('ok');
   });

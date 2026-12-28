@@ -1,11 +1,10 @@
 import { addDays, toDay, type Day } from './dates';
 import type { EggData } from './store';
 
-export const ALERT_DAYS = 3;
 export const MIN_BASELINE_DAYS = 5;
 const BASELINE_DAYS = 14;
 const BASELINE_SPAN = 30;
-/** The last three records may contain gaps, but must be reasonably recent. */
+/** The last records may contain gaps, but must be reasonably recent. */
 const RECENT_SPAN = 7;
 /** Before this hour today's collection may not be finished, so it is not judged yet. */
 export const DAY_COMPLETE_HOUR = 18;
@@ -30,8 +29,8 @@ export function median(values: number[]): number {
 }
 
 /**
- * Raises an alert when each of the last three recorded days is below usual.
- * Usual is the median of the days before those three, measured per hen.
+ * Raises an alert when each of the last `alertDays` recorded days is below usual.
+ * Usual is the median of the days before those, measured per hen.
  */
 export function assessLaying(data: EggData, now: Date): Laying {
   const today = toDay(now);
@@ -44,15 +43,15 @@ export function assessLaying(data: EggData, now: Date): Laying {
       return { day, rate: eggs / hens };
     });
 
-  const recent = days.slice(-ALERT_DAYS);
+  const recent = days.slice(-data.alertDays);
   const firstRecent = recent[0]?.day ?? today;
   const baseline = days
-    .slice(0, -ALERT_DAYS)
+    .slice(0, -data.alertDays)
     .filter(({ day }) => day >= addDays(firstRecent, -BASELINE_SPAN))
     .slice(-BASELINE_DAYS);
 
   if (baseline.length < MIN_BASELINE_DAYS) {
-    const daysNeeded = MIN_BASELINE_DAYS - baseline.length + (ALERT_DAYS - recent.length);
+    const daysNeeded = MIN_BASELINE_DAYS - baseline.length + (data.alertDays - recent.length);
     return { status: 'learning', usual: null, daysNeeded, lowDays: [], drop: 0 };
   }
 

@@ -46,7 +46,7 @@ function renderStatus(): void {
   const usual = counted(lang, 'egg', Math.round(laying.usual ?? 0));
 
   $('alert').hidden = !isAlert;
-  $('alert-text').textContent = isAlert ? t(lang, 'alertText', { drop: laying.drop, usual }) : '';
+  $('alert-text').textContent = isAlert ? t(lang, 'alertText', { n: data.alertDays, drop: laying.drop, usual }) : '';
   $('status').hidden = isAlert;
   $('status-title').textContent = t(lang, laying.status === 'ok' ? 'statusOk' : 'statusLearning');
   $('status-text').textContent =
